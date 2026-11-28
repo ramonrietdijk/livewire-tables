@@ -61,7 +61,7 @@ trait HasColumns
     {
         $columns = $this->resolveColumns();
 
-        if (count($this->columns) === 0) {
+        if ($this->columns === []) {
             $this->columns = $columns->visible()->values()->codes();
         }
 

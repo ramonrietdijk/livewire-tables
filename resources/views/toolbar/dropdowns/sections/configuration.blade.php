@@ -18,7 +18,7 @@
         </x-livewire-table::dropdown.menu>
         <x-livewire-table::dropdown.menu>
             <x-livewire-table::dropdown.menu.item :label="__('Results')" icon="list-bullet" navigate="results" />
-            @if(count($pollingOptions) > 0)
+            @if($pollingOptions !== [])
                 <x-livewire-table::dropdown.menu.item :label="__('Reload')" icon="clock" navigate="polling" />
             @endif
         </x-livewire-table::dropdown.menu>

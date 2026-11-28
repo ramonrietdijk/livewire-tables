@@ -46,7 +46,7 @@ trait HasFilters
 
     protected function canClearFilters(): bool
     {
-        return count($this->filters) > 0;
+        return $this->filters !== [];
     }
 
     /** @return array<int, BaseFilter> */

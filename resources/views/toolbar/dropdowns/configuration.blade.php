@@ -17,6 +17,6 @@
         @includeWhen($filters->isNotEmpty(), 'livewire-table::toolbar.dropdowns.sections.filters')
         @includeWhen($this->hasSoftDeletes(), 'livewire-table::toolbar.dropdowns.sections.trashed')
         @include('livewire-table::toolbar.dropdowns.sections.results')
-        @includeWhen(count($pollingOptions) > 0, 'livewire-table::toolbar.dropdowns.sections.polling')
+        @includeWhen($pollingOptions !== [], 'livewire-table::toolbar.dropdowns.sections.polling')
     </x-slot:body>
 </x-livewire-table::dropdown>
