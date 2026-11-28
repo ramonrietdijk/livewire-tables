@@ -51,6 +51,19 @@ final class ColumnCollectionTest extends TestCase
     }
 
     #[Test]
+    public function it_can_get_visible_columns(): void
+    {
+        $items = [
+            Column::make('Column', 'column')->visible(),
+        ];
+
+        $collection = ColumnCollection::make($items);
+
+        $this->assertCount(1, $collection->visible());
+        $this->assertCount(0, $collection->visible(false));
+    }
+
+    #[Test]
     public function it_can_get_all_column_names(): void
     {
         $items = [
@@ -62,5 +75,19 @@ final class ColumnCollectionTest extends TestCase
         $this->assertSame([
             'column',
         ], $collection->columns());
+    }
+
+    #[Test]
+    public function it_can_get_all_column_codes(): void
+    {
+        $items = [
+            Column::make('Column', 'column'),
+        ];
+
+        $collection = ColumnCollection::make($items);
+
+        $this->assertSame([
+            'column',
+        ], $collection->codes());
     }
 }

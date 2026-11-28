@@ -26,9 +26,20 @@ class ColumnCollection extends BaseCollection
         return $this->filter(fn (BaseColumn $column): bool => $column->isComputed() === $computed);
     }
 
+    public function visible(bool $visible = true): static
+    {
+        return $this->filter(fn (BaseColumn $column): bool => $column->isVisible() === $visible);
+    }
+
     /** @return array<int, ?string> */
     public function columns(): array
     {
         return $this->collect()->map(fn (BaseColumn $column): ?string => $column->column())->all();
+    }
+
+    /** @return array<int, string> */
+    public function codes(): array
+    {
+        return $this->collect()->map(fn (BaseColumn $column): string => $column->code())->all();
     }
 }
