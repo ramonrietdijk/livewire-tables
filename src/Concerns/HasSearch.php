@@ -64,13 +64,13 @@ trait HasSearch
 
     protected function canClearSearch(): bool
     {
-        return $this->globalSearch !== '' || count($this->search) > 0;
+        return $this->globalSearch !== '' || $this->search !== [];
     }
 
     /** @param  Builder<covariant Model>  $builder */
     protected function applyGlobalSearch(Builder $builder): static
     {
-        if ($this->globalSearch === '' || count($this->columns) === 0) {
+        if ($this->globalSearch === '' || $this->columns === []) {
             return $this;
         }
 
@@ -92,7 +92,7 @@ trait HasSearch
     /** @param  Builder<covariant Model>  $builder */
     protected function applyColumnSearch(Builder $builder): static
     {
-        if (count($this->columns) === 0) {
+        if ($this->columns === []) {
             return $this;
         }
 
