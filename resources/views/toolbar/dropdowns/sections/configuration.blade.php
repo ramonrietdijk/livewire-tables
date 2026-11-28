@@ -1,5 +1,6 @@
 @php($columns = $this->resolveColumns())
 @php($filters = $this->resolveFilters())
+@php($pollingOptions = $this->resolvePollingOptions())
 
 <x-livewire-table::dropdown.section section="configuration">
     <x-livewire-table::dropdown.header :label="__('Configuration')" icon="cog-6-tooth" />

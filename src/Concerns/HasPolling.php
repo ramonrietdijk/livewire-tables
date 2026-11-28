@@ -27,7 +27,7 @@ trait HasPolling
 
     protected function polling(): string
     {
-        if (! array_key_exists($this->polling, $this->pollingOptions())) {
+        if (! array_key_exists($this->polling, $this->resolvePollingOptions())) {
             return '';
         }
 
@@ -38,5 +38,11 @@ trait HasPolling
     protected function pollingOptions(): array
     {
         return $this->pollingOptions;
+    }
+
+    /** @return array<string, string> */
+    protected function resolvePollingOptions(): array
+    {
+        return once(fn (): array => $this->pollingOptions());
     }
 }
