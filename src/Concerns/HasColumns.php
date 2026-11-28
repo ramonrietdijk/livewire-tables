@@ -17,12 +17,7 @@ trait HasColumns
 
     public function selectAllColumns(bool $select): void
     {
-        /** @var array<int, string> $columns */
-        $columns = $select
-            ? $this->resolveColumns()->map(fn (BaseColumn $column): string => $column->code())->toArray()
-            : [];
-
-        $this->columns = $columns;
+        $this->columns = $select ? $this->resolveColumns()->codes() : [];
 
         $this->updateSession();
     }
@@ -67,18 +62,10 @@ trait HasColumns
         $columns = $this->resolveColumns();
 
         if (count($this->columns) === 0) {
-            /** @var array<int, string> $visibleColumns */
-            $visibleColumns = $columns
-                ->filter(fn (BaseColumn $column): bool => $column->isVisible())
-                ->map(fn (BaseColumn $column): string => $column->code())
-                ->values()
-                ->toArray();
-
-            $this->columns = $visibleColumns;
+            $this->columns = $columns->visible()->values()->codes();
         }
 
-        /** @var array<int, string> $codes */
-        $codes = $columns->map(fn (BaseColumn $column): string => $column->code())->toArray();
+        $codes = $columns->codes();
 
         $this->columnOrder = array_unique(array_merge($this->columnOrder, $codes));
 
