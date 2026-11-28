@@ -63,7 +63,7 @@ class LivewireTable extends Component
                 'filters' => $this->resolveFilters(),
                 'actions' => $this->resolveActions(),
             ],
-            'perPageOptions' => $this->perPageOptions(),
+            'perPageOptions' => $this->resolvePerPageOptions(),
             'pollingOptions' => $this->resolvePollingOptions(),
         ]);
     }

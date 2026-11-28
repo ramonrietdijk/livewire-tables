@@ -50,7 +50,7 @@ trait HasPagination
 
     protected function perPage(): int
     {
-        $options = $this->perPageOptions();
+        $options = $this->resolvePerPageOptions();
 
         if (! in_array($this->perPage, $options, true)) {
             return $options[0];
@@ -63,6 +63,12 @@ trait HasPagination
     protected function perPageOptions(): array
     {
         return $this->perPageOptions;
+    }
+
+    /** @return array<int, int> */
+    protected function resolvePerPageOptions(): array
+    {
+        return once(fn (): array => $this->perPageOptions());
     }
 
     /** @return array<string, mixed> */
