@@ -1,3 +1,5 @@
+@php($pollingOptions = $this->resolvePollingOptions())
+
 <x-livewire-table::dropdown.section section="polling">
     <x-livewire-table::dropdown.header :label="__('Reload')" icon="chevron-left" navigate="configuration" />
     <x-livewire-table::dropdown.content>

@@ -1,5 +1,6 @@
 @php($columns = $this->resolveColumns())
 @php($filters = $this->resolveFilters())
+@php($pollingOptions = $this->resolvePollingOptions())
 
 <x-livewire-table::dropdown current="configuration">
     <x-livewire-table::button
