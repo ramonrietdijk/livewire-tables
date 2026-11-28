@@ -11,6 +11,12 @@ use RamonRietdijk\LivewireTables\Columns\BaseColumn;
  */
 class ColumnCollection extends BaseCollection
 {
+    /** @param array<int, string> $codes */
+    public function findMany(array $codes): static
+    {
+        return $this->filter(fn (BaseColumn $column): bool => in_array($column->code(), $codes, true));
+    }
+
     public function searchable(bool $searchable = true): static
     {
         return $this->filter(fn (BaseColumn $column): bool => $column->isSearchable() === $searchable);

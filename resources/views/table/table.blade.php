@@ -1,4 +1,4 @@
-@php($columns = $this->resolveColumns())
+@php($columns = $this->resolveColumns()->findMany($this->columns))
 
 <x-livewire-table::table x-data="{ selected: $wire.entangle('selected') }">
     <x-livewire-table::table.thead>
@@ -9,7 +9,6 @@
                 </x-livewire-table::table.th>
             @endif
             @foreach($columns as $column)
-                @continue(! in_array($column->code(), $this->columns))
                 <x-livewire-table::table.th wire:key="{{ $column->code() }}">
                     {{ $column->renderHeader() }}
                 </x-livewire-table::table.th>
@@ -21,7 +20,6 @@
                     <x-livewire-table::table.td />
                 @endif
                 @foreach($columns as $column)
-                    @continue(! in_array($column->code(), $this->columns))
                     <x-livewire-table::table.td wire:key="{{ $column->code() }}">
                         @if($column->isSearchable())
                             {{ $column->renderSearch() }}
@@ -45,7 +43,6 @@
                         </x-livewire-table::table.td>
                     @endif
                     @foreach($columns as $column)
-                        @continue(! in_array($column->code(), $this->columns))
                         <td wire:key="{{ $column->code() }}">
                             <div class="px-3 py-2">
                                 <span class="block w-full rounded-full min-w-8 h-2 my-2 bg-gray-300 dark:bg-gray-500 transition"></span>
@@ -78,7 +75,6 @@
                         </x-livewire-table::table.td>
                     @endif
                     @foreach($columns as $column)
-                        @continue(! in_array($column->code(), $this->columns))
                         <td
                             wire:key="{{ $column->code() }}"
                             @class([
@@ -122,7 +118,6 @@
                 <x-livewire-table::table.th />
             @endif
             @foreach($columns as $column)
-                @continue(! in_array($column->code(), $this->columns))
                 <x-livewire-table::table.th wire:key="{{ $column->code() }}">
                     {{ $column->renderFooter() }}
                 </x-livewire-table::table.th>
