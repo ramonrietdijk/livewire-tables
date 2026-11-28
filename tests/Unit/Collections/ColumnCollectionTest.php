@@ -12,6 +12,22 @@ use RamonRietdijk\LivewireTables\Tests\TestCase;
 final class ColumnCollectionTest extends TestCase
 {
     #[Test]
+    public function it_can_find_many_columns(): void
+    {
+        $items = [
+            Column::make('Column', 'column', 'a'),
+            Column::make('Column', 'column', 'b'),
+            Column::make('Column', 'column', 'c'),
+        ];
+
+        $collection = ColumnCollection::make($items);
+
+        $this->assertCount(2, $collection->findMany(['a', 'b']));
+        $this->assertCount(1, $collection->findMany(['c', 'd']));
+        $this->assertCount(0, $collection->findMany(['e', 'f']));
+    }
+
+    #[Test]
     public function it_can_get_searchable_columns(): void
     {
         $items = [
