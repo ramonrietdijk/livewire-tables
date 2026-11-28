@@ -1,3 +1,5 @@
+@php($perPageOptions = $this->resolvePerPageOptions())
+
 <x-livewire-table::dropdown.section section="results">
     <x-livewire-table::dropdown.header :label="__('Results')" icon="chevron-left" navigate="configuration" />
     <x-livewire-table::dropdown.content>
