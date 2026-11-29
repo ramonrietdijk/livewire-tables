@@ -72,6 +72,11 @@ trait HasColumns
         return $this;
     }
 
+    protected function canSelectAllColumns(): bool
+    {
+        return array_diff($this->resolveColumns()->codes(), $this->columns) !== [];
+    }
+
     /** @return array<int, BaseColumn> */
     protected function columns(): array
     {

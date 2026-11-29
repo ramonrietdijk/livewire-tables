@@ -3,37 +3,47 @@
 @php($canSelect = $this->canSelect())
 
 <x-livewire-table::table x-data="{ selected: $wire.entangle('selected') }">
-    <x-livewire-table::table.thead>
-        <x-livewire-table::table.tr>
-            @if($canSelect)
-                <x-livewire-table::table.th class="px-3">
-                    <x-livewire-table::form.checkbox wire:model.live="selectedPage" />
-                </x-livewire-table::table.th>
-            @endif
-            @foreach($columns as $column)
-                <x-livewire-table::table.th wire:key="{{ $column->code() }}">
-                    {{ $column->renderHeader() }}
-                </x-livewire-table::table.th>
-            @endforeach
-        </x-livewire-table::table.tr>
-        @if($this->canSearch())
+    @if($columns->isNotEmpty())
+        <x-livewire-table::table.thead>
             <x-livewire-table::table.tr>
                 @if($canSelect)
-                    <x-livewire-table::table.td />
+                    <x-livewire-table::table.th class="px-3">
+                        <x-livewire-table::form.checkbox wire:model.live="selectedPage" />
+                    </x-livewire-table::table.th>
                 @endif
                 @foreach($columns as $column)
-                    <x-livewire-table::table.td wire:key="{{ $column->code() }}">
-                        @if($column->isSearchable())
-                            {{ $column->renderSearch() }}
-                        @endif
-                    </x-livewire-table::table.td>
+                    <x-livewire-table::table.th wire:key="{{ $column->code() }}">
+                        {{ $column->renderHeader() }}
+                    </x-livewire-table::table.th>
                 @endforeach
-            </x-livewire-table::table.td>
-        @endif
-    </x-livewire-table::table.thead>
+            </x-livewire-table::table.tr>
+            @if($this->canSearch())
+                <x-livewire-table::table.tr>
+                    @if($canSelect)
+                        <x-livewire-table::table.td />
+                    @endif
+                    @foreach($columns as $column)
+                        <x-livewire-table::table.td wire:key="{{ $column->code() }}">
+                            @if($column->isSearchable())
+                                {{ $column->renderSearch() }}
+                            @endif
+                        </x-livewire-table::table.td>
+                    @endforeach
+                </x-livewire-table::table.td>
+            @endif
+        </x-livewire-table::table.thead>
+    @endif
 
     <x-livewire-table::table.tbody>
-        @if($this->deferLoading && ! $this->initialized)
+        @if($columns->isEmpty())
+            <x-livewire-table::table.tr class="bg-gray-50 dark:bg-gray-700 transition">
+                <x-livewire-table::table.td>
+                    <x-livewire-table::table.message>
+                        @lang('Select at least one column')
+                    </x-livewire-table::table.message>
+                </x-livewire-table::table.td>
+            </x-livewire-table::table.tr>
+        @elseif($this->deferLoading && ! $this->initialized)
             @for($i = 0; $i < $this->perPage(); $i++)
                 <x-livewire-table::table.tr
                     wire:key="placeholder-{{ $i }}"
@@ -116,16 +126,18 @@
         @endif
     </x-livewire-table::table.tbody>
 
-    <x-livewire-table::table.tfoot>
-        <x-livewire-table::table.tr>
-            @if($canSelect)
-                <x-livewire-table::table.th />
-            @endif
-            @foreach($columns as $column)
-                <x-livewire-table::table.th wire:key="{{ $column->code() }}">
-                    {{ $column->renderFooter() }}
-                </x-livewire-table::table.th>
-            @endforeach
-        </x-livewire-table::table.tr>
-    </x-livewire-table::table.tfoot>
+    @if($columns->isNotEmpty())
+        <x-livewire-table::table.tfoot>
+            <x-livewire-table::table.tr>
+                @if($canSelect)
+                    <x-livewire-table::table.th />
+                @endif
+                @foreach($columns as $column)
+                    <x-livewire-table::table.th wire:key="{{ $column->code() }}">
+                        {{ $column->renderFooter() }}
+                    </x-livewire-table::table.th>
+                @endforeach
+            </x-livewire-table::table.tr>
+        </x-livewire-table::table.tfoot>
+    @endif
 </x-livewire-table::table>

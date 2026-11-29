@@ -1,7 +1,27 @@
 @php($columns = $this->resolveColumns())
 
 <x-livewire-table::dropdown.section section="columns">
-    <x-livewire-table::dropdown.header :label="__('Columns')" icon="chevron-left" navigate="configuration" />
+    <x-livewire-table::dropdown.header :label="__('Columns')" icon="chevron-left" navigate="configuration">
+        @if($this->canSelectAllColumns())
+            <x-livewire-table::dropdown.header.button
+                :title="__('Select all columns')"
+                :aria-label="__('Select all columns')"
+                wire:click="selectAllColumns(true)"
+                class="w-auto!"
+            >
+                <x-livewire-table::icon class="text-gray-500 dark:text-gray-400 size-5 transition" icon="list-bullet" />
+            </x-livewire-table::dropdown.header.button>
+        @else
+            <x-livewire-table::dropdown.header.button
+                :title="__('Deselect all columns')"
+                :aria-label="__('Deselect all columns')"
+                wire:click="selectAllColumns(false)"
+                class="w-auto!"
+            >
+                <x-livewire-table::icon class="text-gray-500 dark:text-gray-400 size-5 transition" icon="list-bullet" />
+            </x-livewire-table::dropdown.header.button>
+        @endif
+    </x-livewire-table::dropdown.header>
     <x-livewire-table::dropdown.content>
         <x-livewire-table::dropdown.menu>
             @foreach($columns as $column)
