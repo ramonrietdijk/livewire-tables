@@ -1,9 +1,11 @@
 @php($columns = $this->resolveColumns()->findMany($this->columns))
+@php($isReordering = $this->isReordering())
+@php($canSelect = $this->canSelect())
 
 <x-livewire-table::table x-data="{ selected: $wire.entangle('selected') }">
     <x-livewire-table::table.thead>
         <x-livewire-table::table.tr>
-            @if($this->canSelect())
+            @if($canSelect)
                 <x-livewire-table::table.th class="px-3">
                     <x-livewire-table::form.checkbox wire:model.live="selectedPage" />
                 </x-livewire-table::table.th>
@@ -16,7 +18,7 @@
         </x-livewire-table::table.tr>
         @if($this->canSearch())
             <x-livewire-table::table.tr>
-                @if($this->canSelect())
+                @if($canSelect)
                     <x-livewire-table::table.td />
                 @endif
                 @foreach($columns as $column)
@@ -37,7 +39,7 @@
                     wire:key="placeholder-{{ $i }}"
                     class="bg-gray-100 dark:bg-gray-800 odd:bg-gray-50 dark:odd:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition motion-safe:animate-pulse"
                 >
-                    @if($this->canSelect())
+                    @if($canSelect)
                         <x-livewire-table::table.td class="px-3">
                             <x-livewire-table::form.checkbox disabled />
                         </x-livewire-table::table.td>
@@ -54,6 +56,7 @@
         @else
             @forelse($paginator->items() as $item)
                 @php($modelKey = $this->getModelKey($item))
+                @php($link = $this->link($item))
                 <tr
                     x-data="LivewireTableRow(@js(['item' => (string) $modelKey]), $wire)"
                     x-bind:class="~selected.indexOf(item)
@@ -62,33 +65,34 @@
                     "
                     wire:key="row-{{ $modelKey }}"
 
-                    @if($this->isReordering())
+                    @if($isReordering)
                         draggable="true"
                         x-on:dragstart="dragstart"
                         x-on:dragover.prevent=""
                         x-on:drop="drop"
                     @endif
                 >
-                    @if($this->canSelect())
+                    @if($canSelect)
                         <x-livewire-table::table.td class="px-3">
                             <x-livewire-table::form.checkbox x-ref="checkbox" wire:model="selected" value="{{ $modelKey }}" />
                         </x-livewire-table::table.td>
                     @endif
                     @foreach($columns as $column)
+                        @php($isClickable = $column->isClickable())
                         <td
                             wire:key="{{ $column->code() }}"
                             @class([
                                 'group/column relative' => true,
-                                'select-none cursor-pointer' => $column->isClickable() || $this->isReordering(),
+                                'select-none cursor-pointer' => $isClickable || $isReordering,
                             ])
-                            @if($column->isClickable() && ! $this->isReordering())
-                                @if(($link = $this->link($item)) !== null)
+                            @if($isClickable && ! $isReordering)
+                                @if($link !== null)
                                     @if($this->useNavigate)
                                         x-on:click.prevent="Livewire.navigate(@js($link))"
                                     @else
                                         x-on:click.prevent="window.location.href = @js($link)"
                                     @endif
-                                @elseif($this->canSelect())
+                                @elseif($canSelect)
                                     x-on:click="$refs.checkbox.click()"
                                 @endif
                             @endif
@@ -114,7 +118,7 @@
 
     <x-livewire-table::table.tfoot>
         <x-livewire-table::table.tr>
-            @if($this->canSelect())
+            @if($canSelect)
                 <x-livewire-table::table.th />
             @endif
             @foreach($columns as $column)
