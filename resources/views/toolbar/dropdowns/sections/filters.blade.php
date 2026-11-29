@@ -3,23 +3,14 @@
 <x-livewire-table::dropdown.section section="filters">
     <x-livewire-table::dropdown.header :label="__('Filters')" icon="chevron-left" navigate="configuration">
         @if($this->canClearFilters())
-            <button
-                @class([
-                    'flex items-center gap-3 px-4 py-3 text-sm border cursor-pointer rounded-tr-md transition',
-                    'ring-red-300 dark:ring-red-400',
-                    'focus:outline-none focus:ring focus:z-10',
-                    'bg-gray-50 dark:bg-gray-700 hover:bg-red-50 dark:hover:bg-gray-600 active:bg-red-50 dark:active:bg-gray-600',
-                    'border-gray-50 dark:border-gray-700 hover:border-red-50 dark:hover:border-gray-600 focus:border-red-300 dark:focus:border-red-400',
-                    'text-red-600 dark:text-red-500',
-                ])
-                type="button"
-                title="@lang('Reset the filters')"
-                aria-label="@lang('Reset the filters')"
+            <x-livewire-table::dropdown.header.button
+                :title="__('Reset the filters')"
+                :aria-label="__('Reset the filters')"
                 wire:click="clearFilters"
-                x-on:click="close"
+                class="w-auto!"
             >
-                @lang('Reset')
-            </button>
+                <x-livewire-table::icon class="text-gray-500 dark:text-gray-400 size-5 transition" icon="backspace" />
+            </x-livewire-table::dropdown.header.button>
         @endif
     </x-livewire-table::dropdown.header>
     <x-livewire-table::dropdown.content>
