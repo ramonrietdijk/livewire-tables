@@ -14,6 +14,7 @@ use RamonRietdijk\LivewireTables\Actions\Concerns\HasKind;
 use RamonRietdijk\LivewireTables\Actions\Concerns\HasSelection;
 use RamonRietdijk\LivewireTables\Actions\Concerns\HasType;
 use RamonRietdijk\LivewireTables\Actions\Concerns\HasVariant;
+use RamonRietdijk\LivewireTables\Concerns\CanBeConfigured;
 use RamonRietdijk\LivewireTables\Concerns\CanBeSeen;
 use RamonRietdijk\LivewireTables\Concerns\HasMetadata;
 use RamonRietdijk\LivewireTables\Concerns\Makeable;
@@ -21,6 +22,7 @@ use RamonRietdijk\LivewireTables\Enums\ActionKind;
 
 abstract class BaseAction
 {
+    use CanBeConfigured;
     use CanBeRun;
     use CanBeSeen;
     use HasConfirmation;
@@ -53,11 +55,6 @@ abstract class BaseAction
         $this->code = $code ?? Str::snake($label);
 
         $this->configure();
-    }
-
-    protected function configure(): void
-    {
-        //
     }
 
     public function label(): string

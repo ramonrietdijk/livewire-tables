@@ -17,6 +17,7 @@ use RamonRietdijk\LivewireTables\Columns\Concerns\HasSorting;
 use RamonRietdijk\LivewireTables\Columns\Concerns\HasValue;
 use RamonRietdijk\LivewireTables\Columns\Concerns\HasVisibility;
 use RamonRietdijk\LivewireTables\Concerns\CanBeComputed;
+use RamonRietdijk\LivewireTables\Concerns\CanBeConfigured;
 use RamonRietdijk\LivewireTables\Concerns\CanBeQualified;
 use RamonRietdijk\LivewireTables\Concerns\CanBeSeen;
 use RamonRietdijk\LivewireTables\Concerns\HasMetadata;
@@ -26,6 +27,7 @@ abstract class BaseColumn
 {
     use CanBeClickable;
     use CanBeComputed;
+    use CanBeConfigured;
     use CanBeCopied;
     use CanBeQualified;
     use CanBeRaw;
@@ -62,11 +64,6 @@ abstract class BaseColumn
         }
 
         $this->configure();
-    }
-
-    protected function configure(): void
-    {
-        //
     }
 
     public function label(): string

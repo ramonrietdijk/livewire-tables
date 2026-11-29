@@ -7,6 +7,7 @@ namespace RamonRietdijk\LivewireTables\Filters;
 use Closure;
 use Illuminate\Support\Str;
 use RamonRietdijk\LivewireTables\Concerns\CanBeComputed;
+use RamonRietdijk\LivewireTables\Concerns\CanBeConfigured;
 use RamonRietdijk\LivewireTables\Concerns\CanBeQualified;
 use RamonRietdijk\LivewireTables\Concerns\CanBeSeen;
 use RamonRietdijk\LivewireTables\Concerns\HasMetadata;
@@ -16,6 +17,7 @@ use RamonRietdijk\LivewireTables\Filters\Concerns\HasFilter;
 abstract class BaseFilter
 {
     use CanBeComputed;
+    use CanBeConfigured;
     use CanBeQualified;
     use CanBeSeen;
     use HasFilter;
@@ -45,11 +47,6 @@ abstract class BaseFilter
         }
 
         $this->configure();
-    }
-
-    protected function configure(): void
-    {
-        //
     }
 
     public function label(): string
